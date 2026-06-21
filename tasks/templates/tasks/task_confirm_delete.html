@@ -1,0 +1,18 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}حذف کار{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>🗑 حذف کار</h2>
+    <p>آیا مطمئنی می‌خواهی این کار حذف شود؟</p>
+    <p><strong>«{{ task.title }}»</strong></p>
+
+    <!-- تأیید حذف با POST -->
+    <form method="post" class="add-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary danger">بله، حذف کن</button>
+        <a href="{% url 'task_list' %}" class="btn">انصراف</a>
+    </form>
+</section>
+{% endblock %}

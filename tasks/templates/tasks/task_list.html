@@ -1,0 +1,90 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% load persian_extras %}  {# فیلتر سفارشی persian_digits را بارگذاری می‌کنیم #}
+
+{% block content %}
+
+<!-- ============ بخش تایمر پومودورو ============ -->
+<section class="pomodoro card">
+    <h2>⏱ تایمر پومودورو</h2>
+
+    <!-- دکمه‌های انتخاب حالت: کار / استراحت کوتاه / استراحت بلند -->
+    <div class="modes">
+        <button class="mode-btn active" data-minutes="25" data-mode="work">تمرکز (۲۵)</button>
+        <button class="mode-btn" data-minutes="5"  data-mode="short">استراحت کوتاه (۵)</button>
+        <button class="mode-btn" data-minutes="15" data-mode="long">استراحت بلند (۱۵)</button>
+    </div>
+
+    <!-- نمایش زمان باقی‌مانده -->
+    <div id="timer" class="timer-display">25:00</div>
+
+    <!-- دکمه‌های کنترل تایمر -->
+    <div class="timer-controls">
+        <button id="start-btn" class="btn btn-primary">شروع</button>
+        <button id="pause-btn" class="btn">توقف</button>
+        <button id="reset-btn" class="btn">ریست</button>
+    </div>
+
+    <!-- شمارنده‌ی دوره‌های کاملِ تمرکز -->
+    <p class="pomodoro-count">دوره‌های کامل‌شده: <span id="round-count">۰</span></p>
+</section>
+
+
+<!-- ============ بخش افزودن کار ============ -->
+<section class="card">
+    <!-- این فرم با POST به همین صفحه (task_list) ارسال می‌شود -->
+    <form method="post" action="{% url 'task_list' %}" class="add-form">
+        {% csrf_token %}  {# توکن امنیتی ضدِ CSRF؛ در همه‌ی فرم‌های POST لازم است #}
+        {{ form.title }}
+        <button type="submit" class="btn btn-primary">افزودن</button>
+    </form>
+</section>
+
+
+<!-- ============ آمار ============ -->
+<p class="stats">
+    {{ done_count|persian_digits }} کار از {{ total_count|persian_digits }} کار انجام شده است.
+</p>
+
+
+<!-- ============ لیست کارها ============ -->
+<section class="card">
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-item {% if task.is_done %}done{% endif %}">
+
+                <!-- دکمه‌ی تیک: وضعیت انجام را تغییر می‌دهد -->
+                <form method="post" action="{% url 'toggle_task' task.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="check-btn" title="تغییر وضعیت">
+                        {% if task.is_done %}✅{% else %}⬜{% endif %}
+                    </button>
+                </form>
+
+                <!-- عنوان کار -->
+                <span class="task-title">{{ task.title }}</span>
+
+                <!-- دکمه‌های ویرایش و حذف -->
+                <span class="actions">
+                    <a href="{% url 'edit_task' task.pk %}" class="link-btn">✏️ ویرایش</a>
+                    <form method="post" action="{% url 'delete_task' task.pk %}" class="inline"
+                          onsubmit="return confirm('این کار حذف شود؟');">
+                        {% csrf_token %}
+                        <button type="submit" class="link-btn danger">🗑 حذف</button>
+                    </form>
+                </span>
+            </li>
+        {% empty %}
+            <!-- اگر هیچ کاری وجود نداشت -->
+            <li class="empty">هنوز کاری اضافه نکرده‌ای. اولین کارت را بنویس! 🎯</li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+    <!-- منطق تایمر پومودورو (جاوااسکریپت سمت کاربر) -->
+    <script src="{% static 'tasks/js/pomodoro.js' %}"></script>
+{% endblock %}

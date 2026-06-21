@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- زبان فارسی و جهت راست‌به‌چپ (RTL) -->
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}لیست کارها و پومودورو{% endblock %}</title>
+
+    <!-- فونت فارسی «وزیرمتن» از CDN -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <!-- فایل استایل خودمان -->
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <h1>📝 لیست کارها <span class="dot">+</span> ⏱ پومودورو</h1>
+            <p class="subtitle">کارهایت را مدیریت کن و با تمرکز انجامشان بده</p>
+        </header>
+
+        <!-- محتوای هر صفحه اینجا قرار می‌گیرد -->
+        {% block content %}{% endblock %}
+
+        <footer class="site-footer">
+            ساخته‌شده با Django · پروژه‌ی درس برنامه‌نویسی وب
+        </footer>
+    </div>
+
+    <!-- اسکریپت‌های هر صفحه -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

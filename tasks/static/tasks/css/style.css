@@ -1,0 +1,233 @@
+/* ====== استایل کلی پروژه (مینیمال و راست‌به‌چپ) ====== */
+
+:root {
+    /* رنگ‌های اصلی را اینجا تعریف می‌کنیم تا یک‌جا قابل تغییر باشند */
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --primary: #6c5ce7;
+    --primary-dark: #5848c2;
+    --text: #2d3436;
+    --muted: #8a8f98;
+    --done: #b2bec3;
+    --danger: #e74c3c;
+    --border: #e9ecf3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;  /* فونت فارسی */
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 24px 12px;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;   /* وسط‌چین کردن صفحه */
+}
+
+/* ====== هدر و فوتر ====== */
+.site-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+.site-header h1 {
+    font-size: 1.6rem;
+}
+.site-header .dot {
+    color: var(--primary);
+}
+.subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+.site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 28px;
+}
+
+/* ====== کارت (جعبه‌ی سفید) ====== */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+
+/* ====== تایمر پومودورو ====== */
+.pomodoro {
+    text-align: center;
+}
+.modes {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.mode-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.timer-display {
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 8px 0 16px;
+    font-variant-numeric: tabular-nums;  /* عرض ثابت ارقام تا نلرزد */
+}
+.timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.pomodoro-count {
+    margin-top: 14px;
+    color: var(--muted);
+}
+
+/* ====== دکمه‌ها ====== */
+.btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 9px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn:hover {
+    background: #f0f0f5;
+}
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+.btn.danger,
+.btn-primary.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+/* ====== فرم افزودن کار ====== */
+.add-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.task-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+}
+.task-input:focus {
+    border-color: var(--primary);
+}
+
+/* ====== آمار ====== */
+.stats {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+}
+
+/* ====== لیست کارها ====== */
+.task-list {
+    list-style: none;
+}
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--border);
+}
+.task-item:last-child {
+    border-bottom: none;
+}
+.task-title {
+    flex: 1;          /* فضای باقی‌مانده را پر می‌کند تا دکمه‌ها سمت چپ بروند */
+    font-size: 1.05rem;
+}
+/* وقتی کار انجام شده باشد: خط خورده و کم‌رنگ */
+.task-item.done .task-title {
+    text-decoration: line-through;
+    color: var(--done);
+}
+.check-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+.link-btn:hover {
+    color: var(--primary);
+}
+.link-btn.danger:hover {
+    color: var(--danger);
+}
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* فرم‌های کوچک که نباید فضای جدید بگیرند (دکمه‌های تیک/حذف) */
+.inline {
+    display: inline;
+}

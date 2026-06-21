@@ -1,0 +1,39 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ===== محیط مجازی (Virtual environment) =====
+venv/
+env/
+.venv/
+ENV/
+
+# ===== Django =====
+# فایل دیتابیس را پوش نمی‌کنیم (داده‌های محلی است، نه کد)
+db.sqlite3
+db.sqlite3-journal
+*.log
+# فایل‌های جمع‌آوری‌شده‌ی استاتیک (در صورت اجرای collectstatic)
+/staticfiles/
+/media/
+
+# ===== فایل‌های محیطی و مخفی (Secrets) =====
+.env
+.env.*
+*.pem
+secrets.py
+
+# ===== ابزارها و ویرایشگرها =====
+.vscode/
+.idea/
+.claude/
+*.swp
+
+# ===== سیستم‌عامل =====
+.DS_Store
+Thumbs.db

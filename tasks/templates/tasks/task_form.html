@@ -1,0 +1,17 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}ویرایش کار{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>✏️ ویرایش کار</h2>
+
+    <!-- فرم ویرایش؛ با POST به ویوی edit_task ارسال می‌شود -->
+    <form method="post" class="add-form">
+        {% csrf_token %}
+        {{ form.title }}
+        <button type="submit" class="btn btn-primary">ذخیره</button>
+        <a href="{% url 'task_list' %}" class="btn">انصراف</a>
+    </form>
+</section>
+{% endblock %}
